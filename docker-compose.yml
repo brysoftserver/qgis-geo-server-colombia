@@ -1,0 +1,125 @@
+# ============================================================
+# QGIS Server + PostGIS + Geo API — Docker Compose
+# ============================================================
+# Uso: docker compose up -d
+# Todo auto-contenido en /opt/Qgis-server/
+# ============================================================
+
+services:
+
+  # --- 1. PostgreSQL + PostGIS (Base de datos espacial) ---
+  postgis:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: qgis-postgis
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: ${TZ}
+    ports:
+      - "5433:5432"  # Host:5433 → Container:5432 (evita conflicto con OpenProject)
+    volumes:
+      - ./postgis/data:/var/lib/postgresql/data
+      - ./postgis/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - geo-network
+
+  # --- 2. QGIS Server 3.40 LTR ---
+  qgis-server:
+    image: qgis/qgis-server:3.40
+    container_name: qgis-server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      QGIS_SERVER_LOG_LEVEL: ${QGIS_SERVER_LOG_LEVEL}
+      QGIS_SERVER_PARALLEL_RENDERING: ${QGIS_SERVER_PARALLEL_RENDERING}
+      QGIS_SERVER_CACHE_SIZE: ${QGIS_SERVER_CACHE_SIZE}
+      TZ: ${TZ}
+      # Proyecto por defecto
+      QGIS_PROJECT_FILE: /io/data/colombia_base.qgs
+      # Conexión a PostGIS desde QGIS
+      QGIS_POSTGIS_HOST: postgis
+      QGIS_POSTGIS_PORT: 5432
+      QGIS_POSTGIS_DB: ${POSTGRES_DB}
+      QGIS_POSTGIS_USER: ${POSTGRES_USER}
+      QGIS_POSTGIS_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "8081:8080"  # Host:8081 → Container:8080 (8080 ocupado por OpenProject)
+    volumes:
+      - ./qgis-server/projects:/io/data:rw
+      - ./maptiles:/io/maptiles:ro
+      - ./climate-data:/io/climate:ro
+    depends_on:
+      postgis:
+        condition: service_healthy
+    healthcheck:
+      test: wget -q -O /dev/null http://localhost/ows/ || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - geo-network
+
+  # --- 3. Nginx — Proxy reverso con caché ---
+  nginx:
+    image: nginx:alpine
+    container_name: qgis-nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./maptiles:/usr/share/nginx/maptiles:ro
+    depends_on:
+      - qgis-server
+      - geo-api
+    networks:
+      - geo-network
+
+  # --- 4. Geo API — Python FastAPI (procesamiento geoespacial) ---
+  geo-api:
+    build:
+      context: ./python-env
+      dockerfile: Dockerfile
+    container_name: qgis-geo-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgis
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: ${TZ}
+      OPENWEATHERMAP_API_KEY: ${OPENWEATHERMAP_API_KEY}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./climate-data:/data/climate:ro
+      - ./maptiles:/data/maptiles:ro
+      - ./python-env:/app  # Monta el código para desarrollo
+    depends_on:
+      postgis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - geo-network
+
+networks:
+  geo-network:
+    name: qgis-geo-network
+    driver: bridge

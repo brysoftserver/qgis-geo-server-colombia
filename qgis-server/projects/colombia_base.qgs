@@ -1,0 +1,151 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis projectname="Colombia - Base" version="3.40.0">
+  <title>Colombia - Datos Geoespaciales Offline</title>
+  <autotransaction active="1"/>
+  <layer-tree-group checked="Qt::Checked" expanded="1" name="">
+    <layer-tree-layer checked="Qt::Checked" expanded="1" id="puntos_20260617" name="puntos" providerKey="postgres" source="dbname='qgis_geo' host=postgis port=5432 user='qgis_user' password='Qqis_G30_S3cur3_2026!' sslmode=disable key='gid' srid=4326 type=PointZ table=&quot;geo&quot;.&quot;puntos&quot; (ubicacion)"/>
+  </layer-tree-group>
+  <mapcanvas>
+    <units>degrees</units>
+    <extent>
+      <xmin>-79.0</xmin>
+      <ymin>-4.0</ymin>
+      <xmax>-67.0</xmax>
+      <ymax>13.0</ymax>
+    </extent>
+    <projections>
+      <crs>
+        <spatialrefsys>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+        </spatialrefsys>
+      </crs>
+    </projections>
+    <layer_coordinate_transform_info/>
+  </mapcanvas>
+  <layer-tree-canvas>
+    <layer-tree-layer id="puntos_20260617" name="puntos" expanded="1"/>
+  </layer-tree-canvas>
+  <projectlayers>
+    <maplayer autoRefreshEnabled="0" autoRefreshTime="0" geometry="PointZ" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" layerOpacity="1" maxScale="1e+08" minScale="0" providerKey="postgres" refreshOnNotifyEnabled="0" refreshOnNotifyMessage="" simplifyAlgorithm="0" simplifyDrawingHints="1" simplifyDrawingTol="1" simplifyLocal="1" simplifyMaxScale="1" styleCategories="AllStyleCategories" type="vector" wkbType="PointZ">
+      <id>puntos_20260617</id>
+      <datasource>dbname='qgis_geo' host=postgis port=5432 user='qgis_user' password='Qqis_G30_S3cur3_2026!' sslmode=disable key='gid' srid=4326 type=PointZ table="geo"."puntos" (ubicacion)</datasource>
+      <keywordList>
+        <value></value>
+      </keywordList>
+      <layername>puntos</layername>
+      <srs>
+        <spatialrefsys>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">postgres</provider>
+      <renderer-v2 enableorderby="0" forceraster="0" symbollevels="0" type="singleSymbol">
+        <symbols>
+          <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="marker">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option name="name" value="" type="QString"/>
+                <Option name="properties"/>
+                <Option name="type" value="collection" type="QString"/>
+              </Option>
+            </data_defined_properties>
+            <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+              <Option type="Map">
+                <Option name="angle" value="0" type="QString"/>
+                <Option name="cap_style" value="square" type="QString"/>
+                <Option name="color" value="227,26,28,255" type="QString"/>
+                <Option name="horizontal_anchor_point" value="1" type="QString"/>
+                <Option name="joinstyle" value="bevel" type="QString"/>
+                <Option name="name" value="circle" type="QString"/>
+                <Option name="offset" value="0,0" type="QString"/>
+                <Option name="offset_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
+                <Option name="offset_unit" value="MM" type="QString"/>
+                <Option name="outline_color" value="0,0,0,255" type="QString"/>
+                <Option name="outline_style" value="solid" type="QString"/>
+                <Option name="outline_width" value="0.4" type="QString"/>
+                <Option name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
+                <Option name="outline_width_unit" value="MM" type="QString"/>
+                <Option name="scale_method" value="diameter" type="QString"/>
+                <Option name="size" value="4" type="QString"/>
+                <Option name="size_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
+                <Option name="size_unit" value="MM" type="QString"/>
+                <Option name="vertical_anchor_point" value="1" type="QString"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option name="name" value="" type="QString"/>
+                  <Option name="properties"/>
+                  <Option name="type" value="collection" type="QString"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </symbols>
+      </renderer-v2>
+      <blendMode>0</blendMode>
+      <expressionMode>0</expressionMode>
+      <featureBlendMode>0</featureBlendMode>
+      <layerOpacity>1</layerOpacity>
+      <previewExpression>COALESCE("nombre", 'Punto')</previewExpression>
+    </maplayer>
+  </projectlayers>
+  <properties>
+    <WMS>
+      <NameList>
+        <value>puntos</value>
+      </NameList>
+      <ContactOrganization type="QString">QGIS Geo Server Colombia</ContactOrganization>
+      <ContactPerson type="QString">Administrador</ContactPerson>
+      <ContactMail type="QString">admin@example.com</ContactMail>
+      <ContactPosition type="QString"/>
+      <ContactPhone type="QString"/>
+      <KeywordList type="QStringList">
+        <value>Colombia</value>
+        <value>WMS</value>
+        <value>QGIS</value>
+        <value>PostGIS</value>
+      </KeywordList>
+      <OnlineResource type="QString">http://localhost:8088/</OnlineResource>
+      <WMSAccessConstraints type="QString">None</WMSAccessConstraints>
+      <WMSAddWktGeometry type="int">7</WMSAddWktGeometry>
+      <WMSDefaultMapUnitsPerMm type="double">0.001</WMSDefaultMapUnitsPerMm>
+      <WMSEnableRequestDefinedDataUrl type="int">0</WMSEnableRequestDefinedDataUrl>
+      <WMSExtent type="QStringList">
+        <value>-79.0</value>
+        <value>-4.0</value>
+        <value>-67.0</value>
+        <value>13.0</value>
+      </WMSExtent>
+      <WMSImageQuality type="int">90</WMSImageQuality>
+      <WMSOnlineUrl type="QString">http://localhost:8088/qgis/</WMSOnlineUrl>
+      <WMSPrecision type="int">8</WMSPrecision>
+      <WMSRequestDefinedDataUrlMaxSideSize type="int">256</WMSRequestDefinedDataUrlMaxSideSize>
+      <WMSServiceCapabilities type="int">1</WMSServiceCapabilities>
+      <WMSServiceTitle type="QString">Colombia - QGIS Geo Server</WMSServiceTitle>
+      <WMSServiceUrl type="QString">http://localhost:8088/qgis/</WMSServiceUrl>
+      <WMSTileBufferWidth type="int">0</WMSTileBufferWidth>
+      <WMSUrl type="QString">http://localhost:8088/qgis/</WMSUrl>
+      <WMSUseLayerIDs type="int">0</WMSUseLayerIDs>
+    </WMS>
+    <WFS>
+      <WFSLayers>
+        <value>puntos_20260617</value>
+      </WFSLayers>
+      <WFSOnlineUrl type="QString">http://localhost:8088/qgis/</WFSOnlineUrl>
+      <WFSServiceCapabilities type="int">1</WFSServiceCapabilities>
+      <WFSServiceTitle type="QString">Colombia - WFS</WFSServiceTitle>
+    </WFS>
+  </properties>
+  <relations/>
+  <mapcanvas>
+    <layer_coordinate_transform_info/>
+  </mapcanvas>
+</qgis>

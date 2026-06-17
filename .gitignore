@@ -1,0 +1,43 @@
+# ============================================================
+# QGIS Geo Server — .gitignore
+# ============================================================
+
+# ── Variables de entorno (contienen credenciales) ──
+.env
+
+# ── Datos de PostGIS (base de datos local) ──
+postgis/data/
+
+# ── Teselas offline (archivos muy grandes: 641MB) ──
+maptiles/*.pbf
+maptiles/*.mbtiles
+maptiles/osm/
+
+# ── Datos climáticos (WorldClim GeoTIFFs ~1MB, se mantienen) ──
+# climate-data/historical/  # Descomentar si quieres ignorarlos
+
+# ── Backups de base de datos ──
+backups/
+*.dump
+*.dump.gz
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# ── IDE ──
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ── Sistema ──
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,107 @@
+{
+    "fuente": "WorldClim v2.1",
+    "url": "https://worldclim.org/",
+    "periodo": "1970-2000",
+    "resolucion": "10 minutos (~18.5km²)",
+    "area": "Colombia",
+    "bbox": "-79.0 -4.0 -67.0 13.0",
+    "variables": ["tmin", "tmax", "tavg", "prec"],
+    "archivos_generados": [
+        {"archivo": "wc2.1_10m_prec_01_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_02_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_03_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_04_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_05_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_06_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_07_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_08_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_09_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_10_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_11_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_prec_12_colombia.tif", "tamaño": "12K"}
+,
+        {"archivo": "wc2.1_10m_tavg_01_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_02_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_03_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_04_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_05_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_06_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_07_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_08_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_09_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_10_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_11_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tavg_12_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_01_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_02_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_03_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_04_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_05_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_06_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_07_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_08_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_09_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_10_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_11_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmax_12_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_01_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_02_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_03_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_04_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_05_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_06_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_07_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_08_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_09_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_10_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_11_colombia.tif", "tamaño": "24K"}
+,
+        {"archivo": "wc2.1_10m_tmin_12_colombia.tif", "tamaño": "24K"}
+    ],
+    "descripcion": "Datos climáticos históricos para Colombia. Funcionan sin conexión a internet."
+}
