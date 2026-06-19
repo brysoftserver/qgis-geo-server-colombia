@@ -52,7 +52,7 @@ services:
       QGIS_POSTGIS_USER: ${POSTGRES_USER}
       QGIS_POSTGIS_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "8081:8080"  # Host:8081 → Container:8080 (8080 ocupado por OpenProject)
+      - "8081:80"    # Host:8081 → Container:80  (QGIS Server sirve en puerto 80 por defecto, NO en 8080)
     volumes:
       - ./qgis-server/projects:/io/data:rw
       - ./maptiles:/io/maptiles:ro

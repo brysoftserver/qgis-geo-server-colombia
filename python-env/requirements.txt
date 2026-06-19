@@ -1,47 +1,43 @@
+
 # ============================================================
-# Python Geoespacial — Dependencias
-# ============================================================
-# Procesamiento geoespacial
-# GDAL se maneja via rasterio + libgdal del sistema
-shapely>=2.0
-rasterio>=1.3
-pyproj>=3.6
-geopandas>=1.0
-
-# Clima y datos ambientales
-xarray>=2024
-netcdf4>=1.6
-rioxarray>=0.15
-
-# Servicios OGC (WMS, WFS, WCS)
-owslib>=0.30
-
-# Base de datos
-sqlalchemy>=2.0
-geoalchemy2>=0.14
-asyncpg>=0.29
-psycopg2-binary>=2.9
-
 # API REST
-fastapi>=0.110
-uvicorn[standard]>=0.29
-python-multipart>=0.0.9
-
-# Cliente HTTP
-httpx>=0.27
-aiohttp>=3.9
-
-# Utilidades
-python-dotenv>=1.0
-pydantic>=2.5
-pydantic-settings>=2.2
-Pillow>=10.3
-
-# Clima en tiempo real
-# OpenWeatherMap se llama via HTTP, no necesita librería especial
-
-# Procesamiento de imágenes
-piexif>=1.1  # Para metadatos EXIF de fotos
-
 # Almacenamiento offline
+# Base de datos
+# Cliente HTTP
+# Clima en tiempo real
+# Clima y datos ambientales
+# GDAL se maneja via rasterio + libgdal del sistema
+# Generación de PDF
+# OpenWeatherMap se llama via HTTP, no necesita librería especial
+# Procesamiento de imágenes
+# Procesamiento geoespacial
+# Python Geoespacial — Dependencias
+# Servicios OGC (WMS, WFS, WCS)
+# Utilidades
+Pillow>=10.3
+PyJWT==2.13.0
+aiohttp>=3.9
+asyncpg>=0.29
+bcrypt>=4,<5
+fastapi>=0.110
+geoalchemy2>=0.14
+geopandas>=1.0
+httpx>=0.27
+netcdf4>=1.6
+owslib>=0.30
+passlib==1.7.4
+piexif>=1.1  # Para metadatos EXIF de fotos
+psycopg2-binary>=2.9
+pydantic-settings>=2.2
+pydantic>=2.5
+pyproj>=3.6
+python-dotenv>=1.0
+python-multipart>=0.0.9
+rasterio>=1.3
+reportlab>=4.1
+rioxarray>=0.15
+shapely>=2.0
+sqlalchemy>=2.0
 sqlite-utils>=3.36
+uvicorn[standard]>=0.29
+xarray>=2024

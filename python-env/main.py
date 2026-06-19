@@ -19,6 +19,9 @@ from api.climate import router as climate_router
 from api.maps import router as maps_router
 from api.photos import router as photos_router
 from api.health import router as health_router
+from api.reports import router as reports_router
+from api.forms import router as forms_router
+from api.auth import router as auth_router
 
 # Crear aplicación
 app = FastAPI(
@@ -31,6 +34,7 @@ app = FastAPI(
     * **/climate/** — Datos climáticos (tiempo real e histórico offline)
     * **/maps/** — Teselas de mapas offline (MBTiles)
     * **/photos/** — Georreferenciación de fotos (lectura EXIF)
+    * **/pdfs/** — Generación y descarga de reportes PDF
     
     ## Offline-first:
     Los datos climáticos históricos y mapas base funcionan sin internet.
@@ -61,6 +65,9 @@ app.include_router(georeference_router, prefix="/api/georeference", tags=["Geore
 app.include_router(climate_router, prefix="/api/climate", tags=["Clima"])
 app.include_router(maps_router, prefix="/api/maps", tags=["Mapas"])
 app.include_router(photos_router, prefix="/api/photos", tags=["Fotos"])
+app.include_router(reports_router, prefix="/api/pdfs", tags=["PDFs"])
+app.include_router(forms_router, prefix="/api/formularios", tags=["Formularios"])
+app.include_router(auth_router, prefix="/api/auth", tags=["Autenticación"])
 
 # Raíz
 @app.get("/", tags=["Root"])
@@ -75,6 +82,7 @@ async def root():
             "climate": "/api/climate/",
             "maps": "/api/maps/",
             "photos": "/api/photos/",
+            "pdfs": "/api/pdfs/",
         },
         "estado": "operativo",
     }
